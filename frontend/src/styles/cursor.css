@@ -1,0 +1,51 @@
+/* ============================================================
+   LOKĀL — Custom Cursor
+   ============================================================ */
+
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  mix-blend-mode: difference;
+  will-change: transform, width, height;
+}
+
+.custom-cursor__label {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  white-space: nowrap;
+}
+
+.custom-cursor[data-state="link"] .custom-cursor__label,
+.custom-cursor[data-state="explore"] .custom-cursor__label,
+.custom-cursor[data-state="drag"] .custom-cursor__label,
+.custom-cursor[data-state="meet"] .custom-cursor__label {
+  opacity: 1;
+}
+
+/* Hide native cursor on desktop pointer devices */
+@media (hover: hover) and (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor * {
+    cursor: none !important;
+  }
+}
+
+/* Never show custom cursor on touch */
+@media (pointer: coarse) {
+  .custom-cursor {
+    display: none !important;
+  }
+}

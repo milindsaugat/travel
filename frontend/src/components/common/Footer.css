@@ -1,0 +1,91 @@
+.footer {
+  background: #08080a;
+  color: var(--color-text-inverse);
+  padding-top: clamp(56px, 8vw, 100px);
+  padding-bottom: 32px;
+}
+
+.footer__grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1.6fr;
+  gap: 48px;
+  padding-bottom: 56px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer__logo {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 30px;
+  display: block;
+  margin-bottom: 14px;
+}
+.footer__tag {
+  color: rgba(255, 255, 255, 0.6);
+  max-width: 260px;
+  margin-bottom: 22px;
+}
+.footer__social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.footer__social a {
+  font-family: var(--font-label);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+  transition: color 0.3s ease;
+}
+.footer__social a:hover { color: var(--color-primary); }
+
+.footer__label {
+  font-family: var(--font-label);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  margin-bottom: 20px;
+}
+.footer__col ul { display: flex; flex-direction: column; gap: 12px; }
+.footer__col ul a {
+  color: rgba(255, 255, 255, 0.72);
+  transition: color 0.3s ease, padding-left 0.3s ease;
+}
+.footer__col ul a:hover { color: #fff; padding-left: 6px; }
+
+.footer__note { color: rgba(255, 255, 255, 0.6); margin-bottom: 18px; font-size: 15px; }
+.footer__form { display: flex; gap: 10px; flex-wrap: wrap; }
+.footer__form input {
+  flex: 1;
+  min-width: 160px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 100px;
+  padding: 0.9em 1.3em;
+  color: #fff;
+  font-family: var(--font-body);
+}
+.footer__form input::placeholder { color: rgba(255,255,255,0.4); }
+.footer__form input:focus { outline: none; border-color: var(--color-primary); }
+
+.footer__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 28px;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 13px;
+}
+.footer__legal { display: flex; gap: 20px; }
+.footer__legal a:hover { color: #fff; }
+
+@media (max-width: 900px) {
+  .footer__grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+}
+@media (max-width: 560px) {
+  .footer__grid { grid-template-columns: 1fr; }
+  .footer__bottom { flex-direction: column; gap: 14px; text-align: center; }
+}
